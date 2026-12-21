@@ -40,7 +40,7 @@ function loadError(){
 }
 window.addEventListener('error',loadError)
 async function boot(){
- const files=['vendor/three.min','vendor/BufferGeometryUtils','vendor/GLTFLoader','vendor/OrbitControls','vendor/RoomEnvironment','vendor/rounded','house','contact','lines','service','character','motion']
+ const files=['vendor/three.min','vendor/BufferGeometryUtils','vendor/GLTFLoader','vendor/OrbitControls','vendor/RoomEnvironment','vendor/rounded','house','contact','lines','service','motion']
  for (const [i,file] of files.entries()){
   if(i===0)loadStage(6,'Starting 3D engine')
   if(i===6)loadStage(23,'Building rooms')
@@ -48,6 +48,7 @@ async function boot(){
   if(i===10)loadStage(58,'Loading Shana')
   if(i===11)loadStage(76,'Connecting motion controls')
   await new Promise((ok,bad)=>{let tag=document.createElement('script');tag.src=file+'.js';tag.onload=ok;tag.onerror=bad;document.body.append(tag)})
+  if(file==='service'){loadStage(58,'Loading Shana');let r=await fetch('character.gz');let buf=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();let b=new Uint8Array(buf),s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,i+32768));window.character=btoa(s)}
  }
 }
 requestAnimationFrame(()=>requestAnimationFrame(()=>boot().catch(loadError)))
