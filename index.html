@@ -40,7 +40,7 @@ function loadError(){
 }
 window.addEventListener('error',loadError)
 async function boot(){
- const files=['vendor/three.min','vendor/BufferGeometryUtils','vendor/GLTFLoader','vendor/OrbitControls','vendor/RoomEnvironment','vendor/rounded','house','contact','lines','service','character1','character2','character3','character4','motion']
+ const files=['vendor/three.min','vendor/BufferGeometryUtils','vendor/GLTFLoader','vendor/OrbitControls','vendor/RoomEnvironment','vendor/rounded','house','contact','lines','service','character','motion']
  for (const [i,file] of files.entries()){
   if(i===0)loadStage(6,'Starting 3D engine')
   if(i===6)loadStage(23,'Building rooms')

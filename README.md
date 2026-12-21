@@ -1,4 +1,4 @@
-# SHANA 2027 • Cedar House Final
+# SHANA 2027 • Cedar House
 Extract the complete ZIP, then open index.html in desktop Chrome with WebGL 2. The model, voice clips and rendering scripts are local. No server or installation is required.
 
 Wait for Ready to explore, then select Start Simulation. The progress indicator follows the loading stages and includes the first 3D render.
